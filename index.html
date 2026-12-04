@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14283f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yash Silk Mills">
+<link rel="manifest" href="manifest.json">
+<title>Yash Silk Mills</title>
+<style>
+:root{--navy:#14283f;--navy2:#203b58;--gold:#d7b56d;--bg:#f3f5f8;--ink:#1d2937;--muted:#6c7887;--line:#e3e8ee;--white:#fff;--green:#16845b;--red:#bd4242}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);padding-bottom:82px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+.brand{font-size:20px;font-weight:800;letter-spacing:1.4px}.sub{font-size:10px;letter-spacing:2px;color:#d8e0e9;margin-top:5px}
+.headrow{display:flex;justify-content:space-between;align-items:center}.pill{font-size:10px;border:1px solid #72869a;border-radius:30px;padding:6px 9px;color:#e8edf2}
+main{padding:16px;max-width:760px;margin:auto}.welcome{font-size:14px;color:#dbe4ee;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:14px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:22px;margin-top:7px;color:var(--navy)}
+.sectiontitle{font-weight:750;font-size:16px;margin:22px 0 11px}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{border:1px solid var(--line);background:white;border-radius:15px;padding:15px;text-align:left;color:var(--ink);min-height:100px}.tile .ico{font-size:23px}.tile b{display:block;margin-top:8px;font-size:14px}.tile small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#667383;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center;padding:4px 8px}nav button span{font-size:19px}nav button.active{color:var(--navy);font-weight:800}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.field{margin:11px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #d9e0e8;border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink)}input[type=file]{padding:9px;font-size:12px}button{cursor:pointer}.btn{background:var(--navy);color:white;border:0;border-radius:11px;padding:12px 15px;font-weight:700}.btn.secondary{background:#eaf0f5;color:var(--navy)}.btn.gold{background:var(--gold);color:#17283b}.btn.danger{background:#fff0f0;color:var(--red)}.btn.full{width:100%}
+.item{display:flex;gap:11px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}.item:last-child{border:0}.thumb{width:58px;height:58px;object-fit:cover;border-radius:9px;background:#edf1f5}.iteminfo{flex:1;min-width:0}.iteminfo b{display:block;font-size:13px}.iteminfo small{color:var(--muted);font-size:11px}.amount{font-weight:800;font-size:13px;white-space:nowrap}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}.empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:13px}
+video{width:100%;border-radius:13px;background:#101820;max-height:320px;object-fit:cover}canvas{display:none}.preview{max-width:100%;max-height:170px;border-radius:10px}
+.badge{display:inline-block;border-radius:30px;padding:4px 8px;background:#eaf5ef;color:var(--green);font-size:10px}.badge.low{background:#fff0e8;color:#b35b20}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.notice{background:#fff8e8;border:1px solid #f0dfb8;border-radius:11px;padding:11px;color:#765b23;font-size:12px;line-height:1.5}
+h2{font-size:19px;margin:7px 0 14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.toolbar .btn{flex:1}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.tiles{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="headrow"><div><div class="brand">YASH SILK MILLS</div><div class="sub">BUSINESS MANAGEMENT</div></div><div class="pill">MY BUSINESS</div></div><div class="welcome">Welcome back. Manage your business in one place.</div></header>
+<main id="app"></main>
+<nav>
+<button data-page="home" class="active"><span>⌂</span>Home</button>
+<button data-page="products"><span>▦</span>Products</button>
+<button data-page="scanner"><span>▣</span>Scanner</button>
+<button data-page="sales"><span>₹</span>Sales</button>
+<button data-page="more"><span>☰</span>More</button>
+</nav>
+<input id="importFile" class="hidden" type="file" accept="application/json">
+<script>
+const KEY='ysmil_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{products:[],sales:[],customers:[],purchases:[]};
+let page='home',cameraStream=null,scanMode='barcode',capturedPhoto='';
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stock=p=>Number(p.opening||0)+Number(p.received||0)-Number(p.sold||0);
+function go(p){stopCamera();page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function render(){const root=document.getElementById('app');({home:home,products:products,scanner:scanner,sales:sales,more:more}[page]||home)(root)}
+function home(root){
+let total=db.products.reduce((a,p)=>a+stock(p),0),salesTotal=db.sales.reduce((a,s)=>a+Number(s.total||0),0);
+root.innerHTML=`<div class="stats"><div class="stat"><small>Total designs</small><strong>${db.products.length}</strong></div><div class="stat"><small>Total stock (units/metres)</small><strong>${total}</strong></div><div class="stat"><small>Sales recorded</small><strong>${db.sales.length}</strong></div><div class="stat"><small>Total sales value</small><strong>${money(salesTotal)}</strong></div></div>
+<div class="sectiontitle">Quick actions</div><div class="tiles">
+<button class="tile" onclick="go('products')"><div class="ico">📦</div><b>Products & Stock</b><small>Add designs, stock in/out</small></button>
+<button class="tile" onclick="go('scanner')"><div class="ico">📷</div><b>Product Scanner</b><small>Barcode and design camera</small></button>
+<button class="tile" onclick="go('sales')"><div class="ico">🧾</div><b>Sales & Billing</b><small>Record customer sales</small></button>
+<button class="tile" onclick="go('more')"><div class="ico">📊</div><b>Reports & Backup</b><small>Business data and export</small></button></div>
+<div class="sectiontitle">Low stock</div><div class="panel">${db.products.filter(p=>stock(p)<=5).slice(0,5).map(productRow).join('')||'<div class="empty">No low-stock products yet.</div>'}</div>
+<div class="notice">Your data is saved on this device. Use Backup & Export regularly so you do not lose your business records.</div>`;
+}
+function productRow(p){return `<div class="item"><img class="thumb" src="${p.photo||''}" onerror="this.style.visibility='hidden'"><div class="iteminfo"><b>${esc(p.name)} · ${esc(p.code)}</b><small>${esc(p.category||'Textile')} · ${money(p.price)} · Stock: ${stock(p)}</small></div><span class="amount">${stock(p)<=5?'<span class="badge low">LOW</span>':'<span class="badge">IN STOCK</span>'}</span></div>`}
+function products(root){
+root.innerHTML=`<h2>Products & Inventory</h2><div class="toolbar"><button class="btn" onclick="productForm()">＋ Add product</button><button class="btn secondary" onclick="go('scanner')">Scan product</button></div><div class="field"><input id="productSearch" placeholder="Search design number or product..." oninput="filterProducts()"></div><div class="panel" id="productList">${db.products.map(productRow).join('')||'<div class="empty">No products yet. Add your first design.</div>'}</div>`;
+}
+function filterProducts(){let q=document.getElementById('productSearch').value.toLowerCase();document.getElementById('productList').innerHTML=db.products.filter(p=>(p.name+' '+p.code+' '+p.category).toLowerCase().includes(q)).map(p=>`<div onclick="viewProduct('${p.id}')">${productRow(p)}</div>`).join('')||'<div class="empty">No matching products.</div>'}
+function productForm(id=''){
+let p=db.products.find(x=>x.id===id)||{name:'',code:'',category:'Fabric',price:'',opening:0,received:0,sold:0,photo:'',barcode:''};
+document.getElementById('app').innerHTML=`<h2>${id?'Edit':'Add'} product</h2><div class="panel">
+<div class="field"><label>Product / design name *</label><input id="pname" value="${esc(p.name)}" placeholder="e.g. Printed Silk Fabric"></div>
+<div class="row"><div class="field"><label>Design number *</label><input id="pcode" value="${esc(p.code)}" placeholder="YS-001"></div><div class="field"><label>Category</label><input id="pcat" value="${esc(p.category)}" placeholder="Silk / Saree / Suit"></div></div>
+<div class="row"><div class="field"><label>Selling price (₹)</label><input id="pprice" type="number" min="0" value="${p.price}"></div><div class="field"><label>Opening stock (metres/pcs)</label><input id="popening" type="number" value="${p.opening}"></div></div>
+<div class="row"><div class="field"><label>Stock received</label><input id="preceived" type="number" value="${p.received}"></div><div class="field"><label>Stock sold</label><input id="psold" type="number" value="${p.sold}"></div></div>
+<div class="field"><label>Barcode / QR value (optional)</label><input id="pbarcode" value="${esc(p.barcode)}" placeholder="Scan code or enter manually"></div>
+<div class="field"><label>Design photo</label><input id="pphoto" type="file" accept="image/*" capture="environment"><img id="photoPreview" class="preview ${p.photo?'':'hidden'}" src="${p.photo}"></div>
+<button class="btn full" onclick="saveProduct('${id}')">Save product</button>
+${id?'<button class="btn danger full" style="margin-top:8px" onclick="deleteProduct(\\''+id+'\\')">Delete product</button>':''}</div><button class="btn secondary" onclick="go('products')">← Back</button>`;
+let file=document.getElementById('pphoto');file.onchange=()=>readPhoto(file.files[0],document.getElementById('photoPreview'));
+}
+function readPhoto(file,img){if(!file)return;let r=new FileReader();r.onload=()=>{capturedPhoto=r.result;img.src=r.result;img.classList.remove('hidden')};r.readAsDataURL(file)}
+function saveProduct(id){let name=document.getElementById('pname').value.trim(),code=document.getElementById('pcode').value.trim();if(!name||!code){alert('Please enter product name and design number.');return}
+let old=db.products.find(p=>p.id===id),photo=capturedPhoto||old?.photo||'';let p={id:id||crypto.randomUUID(),name,code,category:document.getElementById('pcat').value,price:Number(document.getElementById('pprice').value),opening:Number(document.getElementById('popening').value),received:Number(document.getElementById('preceived').value),sold:Number(document.getElementById('psold').value),barcode:document.getElementById('pbarcode').value,photo};if(old)Object.assign(old,p);else db.products.unshift(p);capturedPhoto='';save();go('products')}
+function deleteProduct(id){if(confirm('Delete this product?')){db.products=db.products.filter(p=>p.id!==id);save();go('products')}}
+function viewProduct(id){let p=db.products.find(x=>x.id===id);if(!p)return;document.getElementById('app').innerHTML=`<h2>${esc(p.name)}</h2><div class="panel">${p.photo?`<img src="${p.photo}" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px">`:''}<h3>${esc(p.code)}</h3><p>${esc(p.category)}</p><h2>${money(p.price)}</h2><p>Available stock: <b>${stock(p)}</b></p><p class="muted">Barcode / QR: ${esc(p.barcode||'Not set')}</p><div class="toolbar"><button class="btn" onclick="productForm('${p.id}')">Edit product</button><button class="btn secondary" onclick="adjustStock('${p.id}')">Stock in/out</button></div></div><button class="btn secondary" onclick="go('products')">← Back</button>`}
+function adjustStock(id){let p=db.products.find(x=>x.id===id);let n=prompt('Enter quantity received to add to stock (use negative number for stock out):','0');if(n===null||!Number.isFinite(Number(n)))return;p.received+=Number(n);save();viewProduct(id)}
+function scanner(root){
+root.innerHTML=`<h2>Product Scanner</h2><div class="panel"><div class="row"><button class="btn ${scanMode==='barcode'?'':'secondary'}" onclick="setScanMode('barcode')">▣ Barcode / QR</button><button class="btn ${scanMode==='design'?'':'secondary'}" onclick="setScanMode('design')">📷 Design camera</button></div>
+<div id="barcodePanel" class="${scanMode==='barcode'?'':'hidden'}"><p class="muted">Point your camera at a product QR code or barcode. Camera scanning depends on browser support.</p><video id="camera" playsinline muted></video><div class="toolbar"><button class="btn" onclick="startBarcode()">Start camera</button><button class="btn secondary" onclick="stopCamera()">Stop</button></div><div class="field"><label>Or enter / paste barcode manually</label><input id="manualCode" placeholder="Barcode, QR value or design number"></div><button class="btn full" onclick="lookupCode()">Find product</button><div id="scanResult"></div></div>
+<div id="designPanel" class="${scanMode==='design'?'':'hidden'}"><p class="muted">Take a fabric/design photo, then compare it with saved catalogue photos or save it as a new product.</p><video id="designCamera" playsinline muted></video><div class="toolbar"><button class="btn" onclick="startDesignCamera()">Open camera</button><button class="btn secondary" onclick="captureDesign()">Capture photo</button></div><canvas id="designCanvas"></canvas><img id="designPreview" class="preview hidden"><div class="field"><label>Or choose a photo</label><input id="designFile" type="file" accept="image/*" capture="environment"></div><div id="designMatches"></div></div></div>
+<div class="notice">Design camera currently helps you capture and visually compare fabric photos. It does not automatically identify a fabric using AI. Barcode scanning works where the phone browser supports the camera barcode API; manual lookup is also available.</div>`;
+let f=document.getElementById('designFile');f.onchange=()=>{if(f.files[0]){readPhoto(f.files[0],document.getElementById('designPreview'));setTimeout(showDesignMatches,300)}};
+}
+function setScanMode(m){scanMode=m;stopCamera();render()}
+async function startBarcode(){let v=document.getElementById('camera');try{cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});v.srcObject=cameraStream;await v.play();if(!('BarcodeDetector'in window)){document.getElementById('scanResult').innerHTML='<p class="notice">Automatic barcode detection is not supported in this browser. Enter the code manually below.</p>';return}let detector=new BarcodeDetector({formats:['qr_code','ean_13','ean_8','code_128','upc_a','upc_e']});let scan=async()=>{if(!cameraStream||page!=='scanner'||scanMode!=='barcode')return;try{let codes=await detector.detect(v);if(codes.length){document.getElementById('manualCode').value=codes[0].rawValue;lookupCode();return}}catch(e){}requestAnimationFrame(scan)};requestAnimationFrame(scan)}catch(e){alert('Camera permission is needed. Please allow camera access or enter the code manually.')}}
+async function startDesignCamera(){try{cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});let v=document.getElementById('designCamera');v.srcObject=cameraStream;await v.play()}catch(e){alert('Camera permission is needed. You can also choose a photo from your phone.')}}
+function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}}
+function lookupCode(){let q=document.getElementById('manualCode').value.trim().toLowerCase();let p=db.products.find(p=>[p.code,p.barcode,p.name].some(x=>String(x||'').toLowerCase()===q));document.getElementById('scanResult').innerHTML=p?`<div class="panel">${productRow(p)}<button class="btn full" onclick="viewProduct('${p.id}')">Open product</button></div>`:'<p class="muted">No exact match found. Check the code or add this design as a new product.</p>'}
+function captureDesign(){let v=document.getElementById('designCamera'),c=document.getElementById('designCanvas');if(!v.videoWidth){alert('Open camera first.');return}c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);capturedPhoto=c.toDataURL('image/jpeg',.75);let im=document.getElementById('designPreview');im.src=capturedPhoto;im.classList.remove('hidden');showDesignMatches()}
+function showDesignMatches(){let el=document.getElementById('designMatches');el.innerHTML='<div class="sectiontitle">Saved designs for visual comparison</div>'+db.products.map(productRow).join('')+'<button class="btn full" onclick="productForm()">＋ Save as new product</button>'; }
+function sales(root){
+root.innerHTML=`<h2>Sales & Billing</h2><div class="panel"><div class="field"><label>Customer name</label><input id="sCustomer" placeholder="Customer / shop name"></div><div class="field"><label>Product</label><select id="sProduct">${db.products.map(p=>`<option value="${p.id}">${esc(p.code)} — ${esc(p.name)} (stock ${stock(p)})</option>`).join('')}</select></div><div class="row"><div class="field"><label>Quantity</label><input id="sQty" type="number" min="0.01" step="any" value="1"></div><div class="field"><label>Rate (₹)</label><input id="sRate" type="number" min="0"></div></div><div class="field"><label>Payment status</label><select id="sStatus"><option>Paid</option><option>Pending</option><option>Partial</option></select></div><button class="btn full" onclick="recordSale()">Save sale & update stock</button></div><div class="sectiontitle">Recent sales</div><div class="panel">${db.sales.slice(0,30).map(s=>`<div class="item"><div class="iteminfo"><b>${esc(s.customer||'Walk-in customer')}</b><small>${esc(s.product)} · ${new Date(s.date).toLocaleDateString()} · ${esc(s.status)}</small></div><span class="amount">${money(s.total)}</span></div>`).join('')||'<div class="empty">No sales recorded yet.</div>'}</div>`;
+let sel=document.getElementById('sProduct');if(sel)sel.onchange=()=>{let p=db.products.find(p=>p.id===sel.value);document.getElementById('sRate').value=p?.price||0};if(sel?.value)sel.onchange();
+}
+function recordSale(){let p=db.products.find(p=>p.id===document.getElementById('sProduct').value),qty=Number(document.getElementById('sQty').value),rate=Number(document.getElementById('sRate').value);if(!p||qty<=0||qty>stock(p)){alert('Check product and quantity. Quantity cannot exceed available stock.');return}p.sold+=qty;db.sales.unshift({id:crypto.randomUUID(),customer:document.getElementById('sCustomer').value,product:p.name+' ('+p.code+')',qty,rate,total:qty*rate,status:document.getElementById('sStatus').value,date:new Date().toISOString()});save();alert('Sale saved and stock updated.');go('sales')}
+function more(root){
+let revenue=db.sales.reduce((a,s)=>a+s.total,0),pending=db.sales.filter(s=>s.status!=='Paid').reduce((a,s)=>a+s.total,0);
+root.innerHTML=`<h2>Reports & Settings</h2><div class="stats"><div class="stat"><small>Sales value</small><strong>${money(revenue)}</strong></div><div class="stat"><small>Pending / partial sales</small><strong>${money(pending)}</strong></div></div><div class="sectiontitle">Business tools</div><div class="panel"><button class="btn full" onclick="exportData()">⬇ Export backup (JSON)</button><button class="btn secondary full" style="margin-top:9px" onclick="document.getElementById('importFile').click()">⬆ Restore backup</button><button class="btn secondary full" style="margin-top:9px" onclick="exportCSV()">Export products CSV</button><button class="btn secondary full" style="margin-top:9px" onclick="window.print()">Print report</button></div><div class="sectiontitle">Data & privacy</div><div class="notice">This starter app stores records locally in this browser on this device. It does not automatically sync between phones or users. Export a backup before changing or resetting your phone.</div><div class="panel"><b>YASH SILK MILLS</b><p class="muted">All-in-one business management · Version 1.0</p><p class="muted">Install: open this app link in Safari (iPhone) or Chrome (Android), then choose Add to Home Screen / Install App.</p></div>`;
+}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});download(blob,'yash-silk-mills-backup.json')}
+function exportCSV(){let rows=[['Design','Product','Category','Price','Opening','Received','Sold','Balance'],...db.products.map(p=>[p.code,p.name,p.category,p.price,p.opening,p.received,p.sold,stock(p)])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob([csv],{type:'text/csv'}),'yash-silk-mills-products.csv')}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.products||!x.sales)throw 0;db=x;save();alert('Backup restored.');go('home')}catch(err){alert('Invalid backup file.')}};r.readAsText(f);e.target.value=''};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
